@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>影片下載工具</title>
+</head>
+<body>
+  <h1>影片下載工具</h1>
+  <input type="text" id="url" placeholder="貼上商品網址">
+  <button onclick="downloadVideo()">下載影片</button>
+
+  <script>
+    async function downloadVideo() {
+      const url = document.getElementById("url").value;
+      if (!url) return alert("請輸入網址");
+
+      try {
+        const res = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
+				const data = await res.json();
+
+        if (data.error) {
+          alert("錯誤：" + data.error);
+        } else {
+          window.open(data.videoUrl, "_blank");
+        }
+      } catch (err) {
+				console.error(err);
+				alert("無法連接到伺服器：" + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
